@@ -1,0 +1,23 @@
+# Environment variables
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask/Gunicorn logs
+*.log
+cloudflared
+keep_alive.sh
+*.log

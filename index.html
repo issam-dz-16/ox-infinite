@@ -3,17 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OX | AI Writing & Coding Partner</title>
-    <link rel="stylesheet" href="style.css">
+    <title>OX Infinite | AI Writing & Coding Partner</title>
+    <meta name="description" content="OX Infinite — Your intelligent AI partner for writing, coding, and creative work. Powered by Gemini.">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Marked.js for Markdown rendering -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="mobileOverlay" class="mobile-overlay hidden"></div>
+
     <div class="app-container">
-        <!-- Sidebar / Chat Area -->
+
+        <!-- ======================== SIDEBAR ======================== -->
         <button id="menuToggle" class="mobile-only glass" title="Toggle Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -21,38 +33,42 @@
                 <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
         </button>
+
         <aside class="sidebar glass" id="sidebar">
+            <!-- Logo -->
             <header class="sidebar-header">
                 <div class="logo">
                     <div class="logo-pulse"></div>
                     <span class="logo-icon">✦</span>
-                    <h1>OX</h1>
-                </div>
-                <div class="header-controls">
-                    <div class="mode-selector">
-                        <button id="writingMode" class="active">Writing</button>
-                        <button id="codingMode">Coding</button>
-                    </div>
+                    <h1>OX <span class="logo-sub">Infinite</span></h1>
                 </div>
 
-                <div class="history-section">
-                    <h3>Recent History</h3>
-                    <div class="history-list" id="historyList">
-                        <!-- History items will be injected here -->
-                    </div>
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button id="writingMode" class="active">✍️ Writing</button>
+                    <button id="codingMode">💻 Coding</button>
                 </div>
+
+                <!-- New Chat Button -->
+                <button id="newChatBtn" class="new-chat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Chat
+                </button>
             </header>
-            
+
+            <!-- Chat Messages -->
             <div class="chat-messages" id="chatMessages">
-                <div class="message assistant">
-                    <p>أهلاً بك! أنا "OX"، رفيقك في الكتابة والبرمجة. كيف يمكنني مساعدتك اليوم؟</p>
-                </div>
+                <!-- Messages injected by JS -->
             </div>
-            
+
+            <!-- Input Area -->
             <div class="chat-input-row">
                 <div class="chat-input-container">
-                    <input type="file" id="fileInput" class="hidden" accept="image/*,.txt,.py,.js,.css,.html">
-                    <button id="uploadBtn" class="icon-btn" title="Upload File">
+                    <input type="file" id="fileInput" class="hidden" accept="image/*,.txt,.py,.js,.css,.html,.json,.md">
+                    <button id="uploadBtn" class="icon-btn" title="Attach File">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                         </svg>
@@ -65,8 +81,8 @@
                             <line x1="8" y1="23" x2="16" y2="23"></line>
                         </svg>
                     </button>
-                    <textarea id="chatInput" placeholder="Type or talk to OX..."></textarea>
-                    <button id="sendBtn">
+                    <textarea id="chatInput" placeholder="Ask OX anything... (Enter to send)" rows="1"></textarea>
+                    <button id="sendBtn" title="Send (Enter)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" />
                         </svg>
@@ -74,8 +90,17 @@
                 </div>
             </div>
 
+            <!-- History -->
+            <div class="history-section">
+                <h3>Recent Chats</h3>
+                <div class="history-list" id="historyList">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Footer -->
             <footer class="sidebar-footer">
-                <a href="https://www.instagram.com/0xissam/" target="_blank" class="social-link">
+                <a href="https://www.instagram.com/0xissam/" target="_blank" rel="noopener noreferrer" class="social-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -86,10 +111,11 @@
             </footer>
         </aside>
 
-        <!-- Main Editor Area -->
+        <!-- ======================== MAIN EDITOR ======================== -->
         <main class="editor-area">
+            <!-- Floating Toolbar -->
             <div class="floating-header glass" id="floatingHeader">
-                <span class="file-tag">untitled.ox</span>
+                <span class="file-tag">untitled.md</span>
                 <div class="floating-actions">
                     <button id="copyBtn" class="action-icon" title="Copy Content">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
@@ -98,18 +124,44 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     </button>
                     <button id="clearBtn" class="action-icon danger" title="Clear Editor">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                     </button>
                 </div>
             </div>
-            
+
+            <!-- Welcome Screen (shown when editor is empty) -->
+            <div class="editor-welcome" id="editorWelcome">
+                <div class="welcome-icon">✦</div>
+                <h2>OX Infinite Editor</h2>
+                <p>Your AI-powered writing & coding workspace. Start a conversation to generate content, or type directly below.</p>
+                <div class="welcome-shortcuts">
+                    <div class="shortcut"><kbd>Enter</kbd> Send message</div>
+                    <div class="shortcut"><kbd>Shift + Enter</kbd> New line</div>
+                    <div class="shortcut"><kbd>⌘ + Enter</kbd> Send (Mac)</div>
+                </div>
+            </div>
+
+            <!-- Editor & Code Display -->
             <div class="editor-container">
-                <textarea id="mainEditor" spellcheck="false" placeholder="Start writing or let the AI assist you..."></textarea>
+                <textarea id="mainEditor" spellcheck="false" placeholder="Start writing here, or ask OX to generate content for you..."></textarea>
                 <div id="codeDisplay" class="hidden"></div>
             </div>
         </main>
     </div>
-    
+
+    <script>
+        // Configure marked with highlight.js
+        marked.setOptions({
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return hljs.highlightAuto(code).value;
+            },
+            breaks: true,
+            gfm: true
+        });
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
